@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eman Saleem – Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Eman Saleem, a computer science student. Hero with an illustrated avatar in an arch frame, then about, projects, freelance experience, education, skills and an email contact banner. Soft mulberry and sage palette with serif headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F1F7; --surface:#FFFFFF; --ink:#2A1F3A; --muted:#675B78; --line:#E0D6E6;
+  --accent:#8A3F7D; --accent-ink:#FFFFFF; --sage:#7FA38C;
+  --t1:#EADFF0; --t2:#DDEBE2; --t3:#F3E3E6; --t4:#E6E4F3;
+  --dark:#2A1F3A; --dark-ink:#F5F1F7;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17111F; --surface:#221A2E; --ink:#F1EAF6; --muted:#B3A6C2; --line:#352B44;
+    --accent:#E39BD3; --accent-ink:#1B1224; --sage:#8DB89A;
+    --t1:#2B2038; --t2:#1F2D27; --t3:#35232B; --t4:#25243A;
+    --dark:#0F0A16; --dark-ink:#F1EAF6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17111F; --surface:#221A2E; --ink:#F1EAF6; --muted:#B3A6C2; --line:#352B44;
+  --accent:#E39BD3; --accent-ink:#1B1224; --sage:#8DB89A;
+  --t1:#2B2038; --t2:#1F2D27; --t3:#35232B; --t4:#25243A;
+  --dark:#0F0A16; --dark-ink:#F1EAF6; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:5rem;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.container{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.75rem}
+.brand{font:400 1.2rem var(--serif);text-decoration:none}
+nav{display:flex;gap:1.25rem;overflow-x:auto;scrollbar-width:none}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted);white-space:nowrap}
+nav a:hover{color:var(--accent)}
+
+.hero{padding:3.5rem 0 4.5rem;display:grid;gap:3rem;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.25fr .75fr;padding:6rem 0 7rem}}
+.hero .hi{color:var(--muted);font-weight:500;margin:0 0 1rem}
+h1{font:400 clamp(3rem,9vw,5.8rem)/.98 var(--serif);letter-spacing:-.02em;margin:0 0 1.5rem}
+.lede{font-size:1.2rem;max-width:34rem;color:var(--muted);margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;background:var(--accent);color:var(--accent-ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+.arch{justify-self:center;width:min(78vw,22rem);aspect-ratio:3/4;border-radius:999px 999px 1.5rem 1.5rem;position:relative;
+  background:linear-gradient(165deg,var(--accent) 0%,#5E2B66 100%);display:grid;place-items:center;overflow:hidden}
+.arch::before{content:"";position:absolute;inset:.9rem;border:1.5px solid rgba(255,255,255,.45);border-radius:999px 999px .9rem .9rem}
+.arch::after{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:var(--sage);opacity:.55;bottom:-12%;right:-14%}
+.arch svg{position:relative;z-index:1;width:84%;height:auto;align-self:end}
+@media(prefers-reduced-motion:no-preference){
+  .arch{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+}
+
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(2rem,5vw,2.9rem)/1.1 var(--serif);margin:0 0 2rem;letter-spacing:-.01em}
+.about{display:grid;gap:2rem}
+@media(min-width:860px){.about{grid-template-columns:1fr 1fr;gap:4rem}}
+.about p{margin:0 0 1.1rem;max-width:36rem}
+.facts{display:grid;gap:1rem;align-content:start}
+.fact{padding:1.1rem 1.4rem;border-radius:1.25rem;background:var(--t1)}
+.fact:nth-child(2){background:var(--t2)}.fact:nth-child(3){background:var(--t3)}
+.fact b{display:block;font:400 1.15rem var(--serif)}
+.fact span{color:var(--muted);font-size:.95rem}
+
+.grid{display:grid;gap:1.25rem}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.grid .wide{grid-column:1/-1}}
+.card{padding:2rem;border-radius:1.75rem;display:flex;flex-direction:column;gap:.6rem}
+.card:nth-child(1){background:var(--t1)}.card:nth-child(2){background:var(--t2)}
+.card:nth-child(3){background:var(--t3)}.card:nth-child(4){background:var(--t4)}
+.card h3{font:400 1.6rem/1.2 var(--serif);margin:0}
+.card p{margin:0;max-width:44ch}
+.kind{font-size:.9rem;font-weight:600;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:auto 0 0;padding:.6rem 0 0;list-style:none}
+.tags li{font-size:.88rem;font-weight:500;padding:.25rem .8rem;border-radius:999px;background:var(--surface)}
+
+.two{display:grid;gap:3rem}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr;gap:4rem}}
+.two h2{font-size:clamp(1.8rem,4vw,2.4rem)}
+.row{padding:1.25rem 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.row h3{font:400 1.3rem/1.3 var(--serif);margin:0 0 .2rem}
+.row .kind{display:block;margin-bottom:.4rem}
+.row p{margin:0;color:var(--muted)}
+
+.skillset{display:grid;gap:1.5rem}
+@media(min-width:760px){.skillset{grid-template-columns:repeat(4,1fr)}}
+.skillset h3{font:400 1.15rem var(--serif);margin:0 0 .7rem}
+.skillset ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.skillset li{padding:.3rem .9rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:500;font-size:.95rem}
+
+.contact{background:var(--dark);color:var(--dark-ink);border-radius:2rem;padding:3.5rem 1.75rem;text-align:center;margin:1rem 0 4rem}
+.contact h2{margin:0 0 1rem}
+.contact p{max-width:30rem;margin:0 auto 2rem;opacity:.8}
+.contact .btn{background:var(--dark-ink);color:var(--dark)}
+.mail{display:block;margin-top:1.25rem;opacity:.8;overflow-wrap:anywhere}
+footer{padding:0 0 3rem;text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="brand" href="#top">Eman Saleem</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <div class="hero">
+    <div>
+      <p class="hi">Hi, I’m</p>
+      <h1>Eman Saleem</h1>
+      <p class="lede">Computer Science student at Women University Multan. I build programs and websites, and I help clients with SEO and online stores.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn ghost" href="mailto:emansaleem4666@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="arch" role="img" aria-label="Illustrated avatar of Eman">
+      <svg viewBox="0 0 200 240" aria-hidden="true">
+        <path d="M48 100C48 40 152 40 152 100L160 205L40 205Z" fill="#2A1F3A"/>
+        <path d="M18 240C18 188 58 166 100 166C142 166 182 188 182 240Z" fill="#F5F1F7"/>
+        <path d="M84 166L100 190L116 166Z" fill="#7FA38C"/>
+        <rect x="88" y="138" width="24" height="34" rx="10" fill="#D9A27F"/>
+        <ellipse cx="100" cy="102" rx="40" ry="46" fill="#EDBF9F"/>
+        <path d="M58 98C58 52 142 52 142 98C124 76 84 74 58 98Z" fill="#2A1F3A"/>
+        <circle cx="85" cy="110" r="3.6" fill="#2A1F3A"/>
+        <circle cx="115" cy="110" r="3.6" fill="#2A1F3A"/>
+        <circle cx="76" cy="122" r="6" fill="#E58BA0" opacity=".35"/>
+        <circle cx="124" cy="122" r="6" fill="#E58BA0" opacity=".35"/>
+        <path d="M89 127Q100 137 111 127" fill="none" stroke="#2A1F3A" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <p>I’m a 7th-semester Computer Science student with a CGPA of 3.73. I enjoy building things that work, from a Python game to a full car rental website.</p>
+        <p>Alongside my degree, I work as a freelancer in virtual assistance and SEO, and I’ve worked on Amazon, Shopify and eBay stores. I’m looking for an internship, an entry-level role or freelance projects where I can keep learning and be useful from the first week.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>BS Computer Science</b><span>Women University Multan, 7th semester</span></div>
+        <div class="fact"><b>CGPA 3.73</b><span>Current academic result</span></div>
+        <div class="fact"><b>Freelancer</b><span>Virtual assistance and SEO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="kind">University project</span>
+        <h3>Python game</h3>
+        <p>A game built in Python, where I practised program logic, loops and handling player input.</p>
+        <ul class="tags"><li>Python</li></ul>
+      </article>
+      <article class="card">
+        <span class="kind">Web development</span>
+        <h3>Car rental website</h3>
+        <p>A website where customers can browse available cars and rent them online.</p>
+        <ul class="tags"><li>Web development</li></ul>
+      </article>
+      <article class="card">
+        <span class="kind">Personal project</span>
+        <h3>Portfolio website</h3>
+        <p>This site: one place to show my education, projects, experience and skills.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li></ul>
+      </article>
+      <article class="card">
+        <span class="kind">Coursework and practice</span>
+        <h3>Other mini projects</h3>
+        <p>Smaller programs and websites I built to practise new topics during my degree.</p>
+        <ul class="tags"><li>Practice</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="two">
+      <div>
+        <h2>Experience</h2>
+        <div class="row"><h3>Virtual assistant</h3><span class="kind">Freelance</span><p>Supported clients remotely with online tasks and day-to-day administration.</p></div>
+        <div class="row"><h3>SEO and online stores</h3><span class="kind">Freelance</span><p>Worked on search engine optimisation, and on stores on Amazon, Shopify and eBay.</p></div>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <div class="row"><h3>BS Computer Science</h3><span class="kind">Women University Multan</span><p>Currently in 7th semester with a CGPA of 3.73.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skillset">
+      <div><h3>Technical</h3><ul><li>Python</li><li>Web development</li></ul></div>
+      <div><h3>Marketing</h3><ul><li>SEO</li></ul></div>
+      <div><h3>Office tools</h3><ul><li>Excel</li><li>Word</li></ul></div>
+      <div><h3>Online selling</h3><ul><li>Amazon</li><li>Shopify</li><li>eBay</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:0;padding-bottom:0">
+    <div class="contact">
+      <h2>Let’s work together</h2>
+      <p>I’m open to internships, entry-level roles and freelance work. The best way to reach me is email.</p>
+      <a class="btn" href="mailto:emansaleem4666@gmail.com">Send an email</a>
+      <a class="mail" href="mailto:emansaleem4666@gmail.com">emansaleem4666@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>© Eman Saleem</footer>
+</body>
+</html>
